@@ -104,8 +104,19 @@ function viewsOf(facelets) {
   return views;
 }
 
+// If P · cube · A · B is solved, then A · B · P solves the
+// original cube. Pre-moves are carried as a suffix in translate().
+function product(a, b) {
+  return {
+    cp: b.cp.map((p) => a.cp[p]),
+    co: b.cp.map((p, i) => (a.co[p] + b.co[i]) % 3),
+    ep: b.ep.map((p) => a.ep[p]),
+    eo: b.ep.map((p, i) => a.eo[p] ^ b.eo[i]),
+  };
+}
+
 function translate(path, view) {
-  const result = path.map((m) => view.toOriginal[Math.floor(m / 3)] * 3 + m % 3);
+  const result = path.concat(view.pre).map((m) => view.toOriginal[Math.floor(m / 3)] * 3 + m % 3);
   if (view.inverse) return result.reverse().map((m) => m - m % 3 + 2 - m % 3);
   return result;
 }
@@ -115,7 +126,7 @@ const allMoves = Array.from({ length: 18 }, (_, i) => i);
 const nextMoves = (moves) => Array.from({ length: 7 }, (_, last) =>
   moves.map((move, index) => ({ move, index })).filter(({ move }) => {
     const face = Math.floor(move / 3);
-    return face !== last && face !== last - 3;
+    return face !== last && (last === 6 || face !== last - 3);
   }).map(({ index }) => index));
 const next1 = nextMoves(allMoves);
 const next2 = nextMoves(phase2);
@@ -241,10 +252,9 @@ const edgesSlice = pruning(edgePerm, slicePerm, 10);
 const twistFlip = pruning(twist, flip, 18);
 // When a projected distance uses all remaining moves, only descending
 // transitions can lead to a solution. Cache those transitions as bit masks.
-function descendingMoves(a, b, dist) {
-  const width = 18;
+function descendingMoves(a, b, dist, width = 18) {
   const bSize = b.length / width;
-  const masks = new Uint32Array(dist.length);
+  const masks = width <= 16 ? new Uint16Array(dist.length) : new Uint32Array(dist.length);
   for (let state = 0; state < dist.length; state++) {
     const depth = dist[state];
     if (depth === 0 || depth === 255) continue;
@@ -266,23 +276,161 @@ const phase1Masks = next1.map((moves) => moves.reduce((mask, move) => mask | (1 
 const subgroupMask = phase2.reduce((mask, move) => mask | (1 << move), 0);
 const moveFaces = Uint8Array.from(allMoves, (move) => Math.floor(move / 3));
 
-const WORK_PER_VIEW_DEPTH = 1_150_000;
+const phase2Masks = next2.map((moves) => moves.reduce((mask, m) => mask | (1 << m), 0));
+const phase2Faces = phase2.map((move) => moveFaces[move]);
+
+const downCorners = descendingMoves(cornerPerm, slicePerm, cornersSlice, 10);
+const downEdges = descendingMoves(edgePerm, slicePerm, edgesSlice, 10);
+
+// Reflections and rotations that preserve the U/D axis also preserve
+// the phase-two subgroup. Canonicalize its projected edge coordinates
+// first, and break ties using the corner orientation.
+const axisSymmetries = [];
+for (const x of [normals[1], normals[2], normals[4], normals[5]]) {
+  for (const y of [normals[0], normals[3]]) {
+    for (const sign of [1, -1]) {
+      const z = cross(x, y).map((v) => v * sign);
+      const names = [...faces].map((_, face) => {
+        const [a, b, c] = normals[face];
+        return faces[faceOf(x.map((v, i) => a * v + b * y[i] + c * z[i]))];
+      });
+      const name = (piece) => [...piece].map((f) => names[faces.indexOf(f)]).join('');
+      const cp = corners.map((piece) => corners.findIndex((p) => [...p].every((f) => name(piece).includes(f))));
+      const ep = edges.map((piece) => edges.findIndex((p) => [...p].every((f) => name(piece).includes(f))));
+      // Relabeling can reverse an edge at its location and at its home.
+      const swapped = edges.map((piece, i) => +(name(piece)[0] !== edges[ep[i]][0]));
+      const co = Uint16Array.from({length: 2187}, (_, rank) => {
+        const before = orientationOf(rank, 8, 3);
+        const after = new Uint8Array(8);
+        cp.forEach((p, i) => { after[p] = (3 + sign * before[i]) % 3; });
+        return orientationRank(after, 3);
+      });
+      const eo = Uint16Array.from({length: 2048}, (_, rank) => {
+        const before = orientationOf(rank, 12, 2);
+        const after = new Uint8Array(12);
+        ep.forEach((p, i) => { after[p] = before[i] ^ swapped[i]; });
+        return orientationRank(after, 2);
+      });
+      const sl = Uint32Array.from(sliceMasks, (mask) => {
+        let next = 0;
+        let correction = 0;
+        ep.forEach((p, i) => {
+          if (!(mask & (1 << i))) return;
+          next |= 1 << p;
+          if (swapped[8] && p < 11) correction |= 1 << (10 - p);
+        });
+        return (sliceIndex[next] << 11) | correction;
+      });
+      axisSymmetries.push({co, eo, sl});
+    }
+  }
+}
+const canonicalEdge = new Uint32Array(2048 * 495);
+const edgeTies = new Uint16Array(canonicalEdge.length);
+const symmetricTwist = new Uint16Array(16 * 2187);
+axisSymmetries.forEach(({co}, i) => symmetricTwist.set(co, i * 2187));
+for (let eo = 0; eo < 2048; eo++) for (let sl = 0; sl < 495; sl++) {
+  let best = 2048 * 495;
+  let mask = 0;
+  for (let sym = 0; sym < 16; sym++) {
+    const t = axisSymmetries[sym];
+    const v = t.sl[sl];
+    const next = (t.eo[eo] ^ (v & 2047)) * 495 + (v >>> 11);
+    if (next < best) {
+      best = next;
+      mask = 0;
+    }
+    if (next === best) mask |= 1 << sym;
+  }
+  const i = eo * 495 + sl;
+  canonicalEdge[i] = best * 16 + 31 - Math.clz32(mask & -mask);
+  edgeTies[i] = mask & (mask - 1);
+}
+
+// Map the canonical edge ranks to consecutive rows.
+const subgroupEdgeRanks = [];
+const subgroupEdgeRows = new Uint32Array(canonicalEdge.length);
+for (let edge = 0; edge < canonicalEdge.length; edge++) {
+  if ((canonicalEdge[edge] >>> 4) !== edge) continue;
+  subgroupEdgeRows[edge] = subgroupEdgeRanks.length;
+  subgroupEdgeRanks.push(edge);
+}
+for (let edge = 0; edge < canonicalEdge.length; edge++) {
+  const code = canonicalEdge[edge];
+  canonicalEdge[edge] = subgroupEdgeRows[code >>> 4] * 16 + (code & 15);
+}
+
+function subgroupKey(co, eoSl) {
+  const edge = canonicalEdge[eoSl];
+  let ct = symmetricTwist[(edge & 15) * 2187 + co];
+  let ties = edgeTies[eoSl];
+  while (ties) {
+    const bit = ties & -ties;
+    ties ^= bit;
+    const alt = symmetricTwist[(31 - Math.clz32(bit)) * 2187 + co];
+    if (alt < ct) ct = alt;
+  }
+  return (edge >>> 4) * 2187 + ct;
+}
+
+const SUBGROUP_RADIUS = 8;
+// Each nibble is the distance plus one. Zero marks states outside the table.
+const subgroupDistances = new Uint8Array(Math.ceil(subgroupEdgeRanks.length * 2187 / 2));
+function subgroupDistance(key) {
+  return (subgroupDistances[key >>> 1] >>> ((key & 1) * 4)) & 15;
+}
+function markSubgroupDistance(key, depth) {
+  subgroupDistances[key >>> 1] |= depth << ((key & 1) * 4);
+}
+
+function buildSubgroupDistances() {
+  const queue = new Uint32Array(1_500_000);
+  const root = subgroupKey(0, solvedSlice);
+  markSubgroupDistance(root, 1);
+  queue[0] = root;
+  let head = 0;
+  let end = 1;
+  for (let depth = 1; depth <= SUBGROUP_RADIUS; depth++) {
+    const layerEnd = end;
+    while (head < layerEnd) {
+      const state = queue[head++];
+      const edge = subgroupEdgeRanks[Math.floor(state / 2187)];
+      const co = (state % 2187) * 18;
+      const eo = Math.floor(edge / 495) * 18;
+      const sl = (edge % 495) * 18;
+      for (let m = 0; m < 18; m++) {
+        const key = subgroupKey(twist[co + m], flip[eo + m] * 495 + slice[sl + m]);
+        if (subgroupDistance(key)) continue;
+        markSubgroupDistance(key, depth + 1);
+        if (depth < SUBGROUP_RADIUS) {
+          if (end === queue.length) throw new Error('Subgroup queue capacity exceeded');
+          queue[end++] = key;
+        }
+      }
+    }
+  }
+}
+buildSubgroupDistances();
+
+const BASE_WORK = 900_000;
+const PRE_WORK = 75_000;
+const PRE_DEPTH = 3;
 const MAX_SPLIT = 14;
-const IMPROVEMENT_BUDGET = 30_000_000;
+const SET_BUDGET = 284_000_000;
 const FIRST_SOLUTION_RESERVE = 8_000_000;
 
 function phase1Lower(co, eo, sl) {
   return Math.max(twistSlice[co * 495 + sl], flipSlice[eo * 495 + sl], twistFlip[co * 2048 + eo]);
 }
 
-function solve(facelets) {
+function createSearch(facelets) {
   const path = new Uint8Array(32);
   let best = [];
   let bestLength = 31;
   let work = 0;
   let split = 0;
   let view;
-  let workLimit = WORK_PER_VIEW_DEPTH;
+  let workLimit = BASE_WORK;
   let cubeWork = 0;
   let cachedDepth = 0;
   // Only materialize permutations on branches that reach phase two.
@@ -292,19 +440,35 @@ function solve(facelets) {
   function search2(cp, ep, sp, remaining, last, depth) {
     if (work === workLimit) return false;
     work++;
-    if (cornersSlice[cp * 24 + sp] > remaining || edgesSlice[ep * 24 + sp] > remaining) return false;
+    const c = cp * 24 + sp;
+    const e = ep * 24 + sp;
+    const dc = cornersSlice[c];
+    const de = edgesSlice[e];
+    if (dc > remaining || de > remaining) return false;
     if (remaining === 0) return true;
-    for (const column of next2[last]) {
-      const move = phase2[column];
-      path[depth] = move;
-      if (search2(cornerPerm[cp * 10 + column], edgePerm[ep * 10 + column],
-        slicePerm[sp * 10 + column], remaining - 1, Math.floor(move / 3), depth + 1)) return true;
+    let choices = phase2Masks[last];
+    if (dc === remaining) choices &= downCorners[c];
+    if (de === remaining) choices &= downEdges[e];
+    const cornerRow = cp * 10;
+    const edgeRow = ep * 10;
+    const sliceRow = sp * 10;
+    while (choices !== 0) {
+      const bit = choices & -choices;
+      choices ^= bit;
+      const column = 31 - Math.clz32(bit);
+      if (search2(cornerPerm[cornerRow + column], edgePerm[edgeRow + column],
+        slicePerm[sliceRow + column], remaining - 1, phase2Faces[column], depth + 1)) {
+        path[depth] = phase2[column];
+        return true;
+      }
       if (work === workLimit) break;
     }
     return false;
   }
 
   function completePhase1(last) {
+    const limit = bestLength - view.pre.length - split;
+    if (limit <= 0) return;
     for (; cachedDepth < split; cachedDepth++) {
       const turn = turns[path[cachedDepth]];
       const cp = cornerPath[cachedDepth];
@@ -318,10 +482,10 @@ function solve(facelets) {
     const ep = permutationRank(edgePath[split], 0, 8);
     const sp = permutationRank(edgePath[split], 8, 4);
     const lower = Math.max(cornersSlice[cp * 24 + sp], edgesSlice[ep * 24 + sp]);
-    for (let length = lower; length < bestLength - split; length++) {
+    for (let length = lower; length < limit; length++) {
       if (search2(cp, ep, sp, length, last, split)) {
-        bestLength = split + length;
-        best = translate(Array.from(path.subarray(0, bestLength)), view);
+        best = translate(Array.from(path.subarray(0, split + length)), view);
+        bestLength = best.length;
         return;
       }
       if (work === workLimit) return;
@@ -338,6 +502,9 @@ function solve(facelets) {
     const df = flipSlice[fs];
     const dx = twistFlip[tf];
     if (dt > remaining || df > remaining || dx > remaining) return;
+    if (remaining === SUBGROUP_RADIUS) {
+      if (!subgroupDistance(subgroupKey(co, fs))) return;
+    }
     if (remaining === 0) {
       completePhase1(last);
       return;
@@ -360,13 +527,26 @@ function solve(facelets) {
     }
   }
 
-  const views = viewsOf(facelets).map((item) => {
-    const { cube } = item;
+  function project(item, cube, pre) {
     const co = orientationRank(cube.co, 3);
     const eo = orientationRank(cube.eo, 2);
     const sl = sliceRank(cube.ep);
-    return { ...item, co, eo, sl, lower: phase1Lower(co, eo, sl) };
-  });
+    const distance = subgroupDistance(subgroupKey(co, eo * 495 + sl));
+    const lower = distance ? distance - 1 : Math.max(SUBGROUP_RADIUS + 1, phase1Lower(co, eo, sl));
+    return { ...item, cube, pre, co, eo, sl, lower };
+  }
+  const views = viewsOf(facelets).map((item) => project(item, item.cube, []));
+  const preViews = [];
+  for (const item of views) {
+    function add(cube, pre, last) {
+      if (pre.length > 0 && !(subgroupMask & (1 << pre[0]))) preViews.push(project(item, cube, pre));
+      if (pre.length === PRE_DEPTH) return;
+      for (const move of next1[last]) {
+        add(product(turns[move], cube), [move, ...pre], moveFaces[move]);
+      }
+    }
+    add(item.cube, [], 6);
+  }
   function visit(item) {
     view = item;
     work = 0;
@@ -377,13 +557,51 @@ function solve(facelets) {
     cubeWork += work;
   }
 
-  for (split = Math.min(...views.map((item) => item.lower)); split <= MAX_SPLIT && split < bestLength; split++) {
+  const firstSplit = Math.min(...views.map((item) => item.lower));
+  for (split = firstSplit; split <= 11; split++) {
     for (const item of views) {
-      if (item.lower > split || cubeWork >= IMPROVEMENT_BUDGET) continue;
-      workLimit = Math.min(WORK_PER_VIEW_DEPTH, IMPROVEMENT_BUDGET - cubeWork);
+      if (item.lower > split) continue;
+      workLimit = BASE_WORK;
       visit(item);
     }
   }
+  // Extra pre-moves are cheap when they put the cube close to the
+  // subgroup. Probe those views before the longer two-pre-move jobs.
+  const shortPreLimit = cubeWork + 1_600_000;
+  const shortViews = preViews.filter((item) => item.pre.length === 3 && item.lower <= 9);
+  for (split = Math.min(firstSplit, 7); split <= 9; split++) {
+    for (const item of shortViews) {
+      if (item.lower > split || cubeWork >= shortPreLimit || bestLength <= 15) continue;
+      workLimit = Math.min(30_000, shortPreLimit - cubeWork);
+      visit(item);
+    }
+  }
+  const schedule = [];
+  for (const item of [...views, ...preViews]) {
+    if (item.pre.length === 3) continue;
+    const lastSplit = item.pre.length === 0 ? MAX_SPLIT : 14 - item.pre.length;
+    for (let depth = item.lower; depth <= lastSplit; depth++) {
+      if (item.pre.length === 0 && depth <= 11) continue;
+      const priority = depth + item.pre.length * 1.25 + (depth - item.lower) * 0.35;
+      schedule.push({ item, depth, priority });
+    }
+  }
+  // The continuation only needs the candidates retained by its jobs.
+  preViews.length = 0;
+  schedule.sort((a, b) => a.priority - b.priority);
+  let nextJob = 0;
+  function advance(credit) {
+    const target = cubeWork + credit;
+    while (nextJob < schedule.length && cubeWork < target && bestLength > 15) {
+      const job = schedule[nextJob++];
+      split = job.depth;
+      if (split + job.item.pre.length >= bestLength) continue;
+      workLimit = Math.min(job.item.pre.length === 0 ? BASE_WORK : PRE_WORK,
+        target - cubeWork);
+      visit(job.item);
+    }
+  }
+  advance(Math.max(0, 14_000_000 - cubeWork));
 
   // A separate bounded reserve gives the original view a longer first-solution
   // search if every improvement pass reaches its cap without an answer.
@@ -395,16 +613,40 @@ function solve(facelets) {
     }
   }
   if (bestLength === 31) throw new Error('No solution found');
-  return best;
+  return {
+    advance,
+    get moves() { return best; },
+    get work() { return cubeWork; },
+    get active() { return nextJob < schedule.length && bestLength > 15 && cubeWork < 48_000_000; },
+  };
 }
 
 const inputDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-for (let i = 1; i <= 10; i++) {
-  const id = 'i' + String(i).padStart(3, '0');
+const searches = Array.from({length: 10}, (_, i) => {
+  const id = 'i' + String(i + 1).padStart(3, '0');
   const facelets = readFileSync(join(inputDir, id, 'cube.txt'), 'utf8').trim();
-  const solution = solve(facelets);
-  const moves = solution.map((m) => faces[Math.floor(m / 3)] + ['', '2', "'"][m % 3]);
+  return { id, search: createSearch(facelets) };
+});
+// Let long incumbents borrow work from cubes that solved cheaply.
+let total = searches.reduce((sum, {search}) => sum + search.work, 0);
+while (total < SET_BUDGET) {
+  let selected;
+  let highest = -Infinity;
+  for (const {search} of searches) {
+    if (!search.active) continue;
+    const priority = search.moves.length * 8_000_000 - search.work;
+    if (priority <= highest) continue;
+    highest = priority;
+    selected = search;
+  }
+  if (!selected) break;
+  const before = selected.work;
+  selected.advance(Math.min(3_000_000, SET_BUDGET - total));
+  total += selected.work - before;
+}
+for (const {id, search} of searches) {
+  const moves = search.moves.map((m) => faces[moveFaces[m]] + ['', '2', "'"][m % 3]);
   mkdirSync(join(outputDir, id), { recursive: true });
   writeFileSync(join(outputDir, id, 'solution.txt'), moves.join(' ') + '\n');
 }
