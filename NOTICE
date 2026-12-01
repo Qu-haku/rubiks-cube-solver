@@ -1,5 +1,0 @@
-This solver implements Herbert Kociemba's two-phase Rubik's Cube algorithm.
-Its cubie coordinates and two-phase pruning idiom follow the cubejs lineage
-(Petri Lehtinen and Ludovic Fernandez), as documented in make.fun's house
-baseline two-phase 1.0.0, derived from cubejs 1.3.2. The baseline served as an
-algorithm reference and a benchmark. The solver source is a fresh implementation.
