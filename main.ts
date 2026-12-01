@@ -1,1 +1,1196 @@
-import{brotliDecompressSync as d}from"node:zlib";const s=")g\"8@P`XTd\"e\\ir:PR(d9a09(1i5^Z@Wkj8_'.=;:K)\\YnTm4?p8pY'<,KKA82>O[WkH,$F%&h-8/E^Ddu$S<3fuE?Sd[.V\\Eq@r<M;OaDbg>HbDH2Y=p$)29LHnt$!MN,OgJcu6OIGYZtdoomF_i/Ap2t+99iDK#8mRu.6sb2V6@']^^-Z:lEuh&V!?'E^&/4(d!+5'BAq4JFrL@^XoFWXKpqo90U:LG]LAg@2@cmdg?WT'dHFJ2qb#m2E\\3rKWW?0ii*\"`932Olde$nY%A;:QlV/s7r_fsGQndXKiQX_j.RTYUuQ41/0fl&st#I<\\Q[2b:iMsN\"9/u=&sjXe#/\\\">WE.DkJ`5Y&Dfc6:1<)8\"@.V3GcJUsZr$^EI-=rE7K^>(X]ErdB&J/@W*2oOYQ`qiG:6PU;h-B\"6qC(GJ.b7Q$rrBjRQ,Yq(k]8(N5+]#%Ubrn!;lN-7M1^Da9]HDff+a-<g1O3t2WN=($9NLP\"UZLeuFpIBj]0-X'O#tkkDk/[;An%It(Y@e))cMTlchr^:Egb/fYLA6_Rpl*MnN6h9XdY/8;O.f,5Ws%jXk6d1Uj9XY9'\".FYA^BP_CO`4#UgUnm*SB'8K1RZ5b)oA.+Z>NOpc.NO40F_U!=B@$WG#`j1mqY_1lN$29Sg@XY:PMi3r(QAY0mJ\"`.AW/VK4:M)H_0AL\">AInJVi:dHt8ZaP2'Eoa2Ik_Y4$(T7D,e>nPc8Z(B/b>W/9Qg0OiO%bKVmFKr59-&Ud#AT5+,)h(^<fbVo^6[QC3HfOi8D*=gs$JsE`K*kZBSP\"SLN*lmEI(TW$5_iktBh7lSg*sVY-$VS@=_mOiR=G&'V<?4*_KPc=h/HP\\h=Ili7>HSu2*D14DOEA9X@&-&:/r0>N.;5*5(TWJLgV?@R;nO7=MC-Ca$R\\]$4id$^KEMU:f9O_+'nQ@!N,9T+:u$.P.'fsccU]^hX2ArQ3MnoLD0)X4E\"@(Q%qq,:+HKj9un0S)7(+a/7D2uhCU/odD^T8@0AS8\\BJP#gPbB;/mCqSOt@,opiBGgeZ<1&XRiHC(Vk;hdpu9=9W`CdN5:se<*R3X3U]6[q/X+D/;<&rTpLh;iT@P:pMT6lDGfNg3Lb3qYi8pTNEJ)9i4*.1k<P>bZ_]&rZ#A9kgCW<@7XYef!^#k:jn;sPfA%dkS.u%WN<CrFPUIo?D\\TX0Bjq\\r0X9RdE),X[*CJfIKtm/(R_\\bXn,FFan^\"I4&4H.-`M\"/b-4Zfr.SXH[^e9d4\"71'WK8NW2UqpU\\8m^62/ci7^*:tkN?./(#:Z8g>\\bS8e+9`-q##7T6SBI#\\l13FOQ^.CQao\\&-Jd@8XJ.t&='&8`k\\UYBO]H2S'*?,.)P$;h#H:KfQ=Sth%N--oT-7\"G[lh/I?[^&^^?u5IA?kb+WWfXN9;i5o56RQ5$q4E6=3lq(3&rnr35o</%dnH:!!+?pA&+#a%2'4k\\L7CJI<>s5rEV+e.d?46K=[ZiS!,T`bP_Zj;n<^N\\$,MSle2D\"jat;a])@]#%(^.#H*/=l!Htu2`12Qrb6[LZkTj*@=gjlj:TI%nA+s^tF<Tol*9310B#QS?u`'Aj:5tam-pHToXX4Ze-?p]T?4\"C(bJ]m>l=4J=R\"d/c-9T8[KT(J,C/K)n!WW*,;@DJ&[j]9MF'm0Z126M2`J*Vnh>%g99F@D8+N4,mdNs?Hm=UWBFQpc1f5QJ5Y<:*oZp.;T,!b'D*mp^bq7-Nq\"/h/u^c-5=_cA:-i\"2LPAI8?%ZoN]\"n.pN,VG;U,OFg):u'(J/5,q.K#%R`GU.?Q=&rhq(]gHD6e-6kqr!fG831BY/[,o^?h#[s)nncWFJ4KKn![JHn'$dNhoYk%>b\":)EX[Jt%ulkE^iTgb)6-^\"sfaeDks5#g_]TluhWBl0QRhU9@<kYGI86OEuGKI#T`BejF,@5dcD#Di93;E)H\\omEY<Qc-P1_S'MNK1HIB]lb$;9B4Id']95O'A>.^8*@Dj3a)\"M0X^NM.>-Z^2s^R)I2RGU:ssGq=Fd]<Ak\"VX^ePVV>;^?)GL[T`;^(?/Y+#AVMtBe?,EKi3O6jMEV7*U&e,NsS-ok%>NaE)8!r2KUO<=UthP-YTIZndQ!Xc/sL.u1@LrKU<WKn!r37pm84iu)&aBW!Sj:3m)<T<9nQ33>%YIqIb^e<oUG2-TVd\"s.*F6LA(2iJoZ,Ye:*1VCLe_EiOB\"rYGp*d3r'5\\Zk_SQZKT5aXA+5EA*lWth>>;'>0749?hf;-SS03&RY6p]$,\\GJWl%LGorI(aJ3uAD_!uQ($T/:HRk8]M(n8[3K6V=LL&IMWKEZ-q@dD.k$e@.@W#s=6WU6eM#d2MH/tbL9[nF3U;)LODs7dhQ49mT?*$)h/E?JA++3'O3%gI[b@`=8Yjl)jgpnr_#(Z1Ji0WJ[rsl=(ZJ)l/aTu?C.D)#'opRgjs*Sg6$-2M9FArA_P\"*:B9jh#M#D`Q#p=0VT`g_4@U.aapZAc^=D'N3hk*,%;hEb@!E?pkY%8-N>usQ`'oC]DX#oUZg3r\\qO+>i&(QHf12b9X1p\"+3@4Q88+$jG1NX;-9O3.T=EFnDS=Y$ub1]RY?uX,RJ3+<P56\\sPPYRkoUi4Y'Eqr.uSS=8C8soV@<Y%<p88>1QU4Cgb4?oN:d*a*-t?#+Y=]C5,kl/G^[insY15*0+fO6,n)LQ0c7,-PO=&Q3?76X`7!R?oc<=O/]Wuehk,UB94[3e89bK\"\\IF`\"\"YXqXq%d!WU&<h1hK[eL5a\\F0u_N(g9e>p-MdASL?J-'G2`,L=\"GlmI98S8aEIG:X39V*n>I,E#Q5h'Kih$`q4t+%PY.Bqj(PeP^e]&,*E*]!rKn?&cG8f$KsbM,F#%kjLtPpJqh^P]`hkcZ[cI>//qqW3LNB61M<D8oIeOK6Xer_lZd5WG7Uo=,*c7\\t)tEQurB0*dfYRe&2JaVBZLt^K9LB&d`P3970Im,sqWj2sCbI+M/FP!bN3_fB,6S`pS6'l<N_O6<'uj/7?t2u$bWYO>IfpLgik'0*>,%2=plbs%J8`Cdr'.=e_420:,rNgErTQ?/'sis#)#m<'F8tn@q]4M,&707a9(HuSrK1puXYF]aj*Gs[WD8G5=5*EF3EOE6EfIu1]&IrZ+'NtG,hNSa6Ef&*-s$P?%b&\"2lGM)=X/p..U^(NhY*QJM<'2(NA*ftVIJ^#FJa(^Uep't!mN:?SeDnG-k(@)XBY4Jl&7Z]baZeg^[;)/$H)klJe'LC6-+l)q4I0gblsHYtqO5ai9eDd@WV3DY/pK:TLGcH]9i0#ril=XtSg:EFemZ\"9@P`'1->=EcB<6pP3*IS[e#7!/)(r#&!Za;+Ba*hAS97kba&N&/95k@</M2ZJA&(I)fI5qU/,i*9e:s+F+Q$@\"5)[Op^o&Jm\".Z\\87mhLJb&/FpaeV,k/%oA<)tCS&FKckMh\\8oGRcctE$tM;\\O99%B#_cb9F_o+4]F$??>*AWuCRV^s-fn\\`X&7[81(0/O;/dKO@Cr-HT^8>,T;B%[XLYdiUnLf\\9;Ae3\\r=[V)4-R^_5Uc@\"5EA]FIhYeK#\"^GdIpF?A>qj7gYanRHRn9?UO,t]FnTb';%\\18E)];t^>H4W3K=*N.P,.n6I3.]CiJ[_L[26@J*L(KW@apSH\"hl0@\"3FX/!SNdITXQo#IkILj0#/U4&tUDp\"nEUN1s8tEIH)p$=G5`P_oS*Zr!IV]R@(#NM=g=Ru>Lc@[%r)\\m;FA-M6%7]WRbqqbV`,+Y#cJ5_HM^60(_MP,V).H/RiLmZqSY_2$IN^6s@;^Pe/Uj'c5ZR*n^qY3Ek9`J58Ef<[QmpLb2!<i^\"D^U)o6l_XHoS$!0%XN2\\L[>``[UY/`%er`!5.+<]m^mrD6NXO-0K>Dg$p^f>[Qm7_#j?m8<2.#_1\\h%4S[2?F6X51<s4hKm2IROcWlgf+;cQE[]ai;%Z0I@!eCsRC!>=jZ/a9%cH`>Lk356\")EY90,oL_Y*>m7f9,;(*CRr1FOt'RCs5fk6X(6t$5!2C^2k`>Ec$2uMB2]2ZerbUm''$8^mT9Oea$BekXu8>#qlD\"_dDTml[SLOrm3p.7LJJf>YOUNDnVaS28%P:Bkn.EsrqH>bTr5?T$UL?GT(jK&EhKJ'<DnIcT)Z50uWSTG2*\"6/D>,+#`8KT-m);n]*05%g;Y9\\NnWQbH&kAB%j10&,h)7esq!.gk<tHJr0l!hI0;0BG,9P)=t.OS$@`orhrub!\"7pc=N&ie`V.g(p$4j2,acL1o>oUhjs$51kSn,c(:@Y0r4p2-\">=:0+?kt-@SD.puQHNd(#2amp$ncTdEDZg$;Ft+n:XlV.^OFdjDQg2\"Dp(;,QXZbf\"Ar5qIO(-Rnn\"T,#!0]\\8FLcqW`chXkf=qM].fV\"&SmWFYZb=u`rK#Y,*_l?VN^-^`9_MLVZGp[fn8''Ncu=EVYY>ip2u9p=,dEd#$_.\\4n1'=3GR0hRunqLL:(8r*;`<!G%rJ0=AYA*4:FcP.Q/*;rC\\%;70+[-<qBPK?,(53t+b^S+%>Z3_W5AR7],_K%HJI:a9<2lDfcV\"]/8YAN8HI<aC_MB^\"1bf0C$)`g*@;6[87>/_3@?e`LrPK^Xt8bDgsn?#Zg:R,'I>!\\6U-@8ZYdOMn!HWH21@^ue^q[.MU\\Cbn8)F;tu9G5[@/92u2_:\"l&f7+Z@a.@@FB6s-3W=%WUrs0jPAMh_M%a`;[;*[c[.O904%g$MG[5/\\9MsI#g(u3Uuf/@>@8m?GQW#I6qNAJjL*BX-0>B1&,#-TeP\\he?W8eRBuoHt28il]\\`^rs`?CpnGT$ukh+lNb8\\XB3N?A3NB.cJPu1ci=eS75\"lAo\\puf7o#QsXUZBK/_3!n?kB&$7Ta3UJY[[NY0[m-O/RrH1NG8.)7W@Z=e4.U%u8gT\"]P>CA#;V7/k.<<FeBXc6?gu@FZ[Hji]unk7U`9o5^s9pNNWWgV]X6Y-\\c,,F?Jn2b+BZLR-I`Tb!I=;n$94\\hH=4!N>2hPYC9EFAA%jga>A%N2DLn!rNCsUb0Y0A5F^9bSL?`L;(8=\\J6348lTHlZRkf24E&8-Q14]N3G)Y3GeN%tjJl-G>(EG=^6`p>/:qD3/QK\"=9_!C0'NaaK.pJ%Ea+KL;W@hQ>7H8o\\35_>h/;Gq?%PrKP4'B(e',T_/U\\e20'3ZTF59iQ^H/!>9;h\"efO?p3Uu\"/PBR0t;Q6s1(:3]89t(kn*'PLRuacEJ\"#]UuZ^'Tl%t7'nGDr.Lo*^=;uLl!Ldj/.nfK\\@K?<L\\m-Qk1bk@CJJX(AEt<T6K-,B2Lr+*Z4>HQs4p<6b4tmd04[@uq8!+%4U#-\\_0F/hO#D&&m0nS%5a;c&ACd\\o:>NaIW*48u84Qnr7,0LfZaYo5>PYm'pdm>D/<=kgFSS\\PrQ!QF0ijWk)I\"I8\"Hk`$<IRR&5(Rj)CaJie=/\\ll;KRgo%b4gPci9Kt\\j\"RDFK-8GA$/X5fb\\_MYRI;+RUT9s(#eer\\-\"'*-6tGp0[Ql#=h6A]gR_)V1V<H>C;W>-^Zn]LPiq]?VJI30n?^`+pBE3nr3rB]s)@@5_YN4\"QgZDd5$Y?;*jrMH!$Z\\EDVVOFEM,==]+E_KodjcpuACLtmcrGC+Z*3UKmp_++?)'+@e.8UUBhno!E@i$)YRlnSQCP;A)!8oaB&nKU00-Kf#dNmpFt>pFr\\YfUZQ\\Z;\"AK!9;*R`F.`*DM]43BEYS=G@bKb(b\"!3LH)8fKiXBi%'>'6:\\bi,hb^flh;gOV>#D+R#aj*QIMfc$p0@,r\\UMrP.Ni\\<$QG%STm((;%t<%atp>o0$,I5Q)#:>/O&H=ccf(MV`tegs9`Xh>'^QaXAh3s;ak\"a:Glpo%2U\\XYliRceUQ:1:)*JYWcb,H(4W$5[,EkEh7P:pNuc%sn]Y`*OXs*dZK#0EfP[,_1%^c[\\o2r5i$hGPMj:EQ*\\nEbsPa8is2+<=j-XPg@/T+foI($t\\AH\"+t;^6R#j;eGSV<K0nXB*-JOF-E8Wjm)Mgj'oF2;.:75\\!I<?gENn^TPOYO(][h_rr!W_rX<a1'DA(WMKgRWLZ%-.]RYkS8P@Atk^GM!IL7qG8%64:\\FX30Q#tN5>@BLMRMQ@[g.?b?,W]YDc5SfUQ):Xja#JT=!4D%lNH;;Pm^\"t46lUTD&&o:\\@M!\\]$U>m%Kf_bI+F<_)%VIro_a@@0kfEN7NA]WNX*#*Wf$cpG1QJmWcL>bpDR!7$n)2njH\"PX+%P#90ZDeM\"*8Eq.u\"!W=V($qWH2?pq`ZPg'LSOjD0$TV(;H<O]E%pmUT'3au?+i-[h@FY[nbTPi!c;CBW%:2FkoN#C.mX-&h\\S^W0\\F=QSHq@O]_6R:Q1Tf(\\nY<X=T`o96\\V)Y[%YB0D-gR?c?^A0g7-W:<pR<Y1$!?Al1p1P>I\"6Q2N(W1A3AWFP%h,V&AJQD@Eo4Q.DlQF5#:Z*a?,+<U;7Q;B/iDVc!c5'#r2j4(-sQ)f%D\"L25H/MhT2J3C1c;J4SU]'dBIW`)>>WbGo?T&O`XI-QE[1=>F_\\B.GT_YrC)EitQbm?n#N+>ZkhJI.gQ$Od?aF,?\\!0f98YQZ^kte7,IpMnmh=5/!7cbZL'K\"N,@_*.I/jWK5^-(iK\\buC&o8Z<lCaWBf>eO[H:Uk+-'.KSqmSGUHqd%IQmZL6\"J-<U&R@F>WXM_W0Ba]N;(l[p8g@^#qrF^f`rl?@_V&T&ei9`>p#EQ/M9(2lY/]MGj:GY*PS+1m&@7QYS<P;G[l335OfNQ>Am?2R_.8L[>4IlEo`G`Kh&5`/>3/$:`-Q#NmL2r'JRI+^Yf\"4]9[Yo5:VhguYc&!7(Z:(0(9M!FIj>?'0.J8^#=Kd\\=@>,!S,ltT>HK(5[$RJ;qI7KrG`qE'14qWkHMIlmO7$6CZYhPWh;*1TpIP+,l(S\\&<bT!+,,d%\\\"V^$!Fg,Ct):_#csV(A/@#k0L#[j^_d-:Gum2&#G_KQ-JdWUl?_\"4^#A;Lb_:kGX0(KscN_,)='6$e%(6/PIH8j:t8uFZX^Pd^?5R;1^F.Mt&>S`QG1\"Vbd[*blEo%Zpr-AQ*B@/@@<P#HfgpcdjU9fYSai:=m^gLWYmHd/R4g>]srI6OQI<*6G`l:m(6GSi%X@97brq-&o5W+fWL&u9M2Ol0YOE$dY_U!3Gk`81Qm;WaNbYm`M`l)'B@,,_?oEVO`Ob@U,`@T6qTflNc]W>)@*tl9;1%I\\h]Q3B2`X!_T7fEHU/bIN4l[ulLjVJV\"o>+Lt0lIa;PtmS:gPlr4l=BdCUSN6b16&KSUZ^[`n)k2'JB;P(^nr7U9Y(KgE'UP%^VsPZSof??';r*4N$\"'_[ueOPR#4UBH$d-qnC3lVi?-ddVRWKEY<cnYDuGk'k'8.uDQNJbJ$TY5_b`_^;eNI;;b)3^YZW,8rs?FV4.*s.-9p%a@=L%.L&^?12>B_bGB#Ub]/[4hPFT\"Ri#*Y=jriB*]$J`P2.22Q9n\"<,Vn.rYJDfp4t+\"<#8lX0>28qB9C??ePo]Nqss:S*f8$Q.B;S!/3,dac^\"KL)euH-n)9_3W/%)=OHZhCeBX%gRL!KS78b@JMI_QP=/E*TO_d>FZD=:nTEC8&.Uga9gB(uN>%sK5m9bV-<T#6<3\\CqZmTquV[sYI-a]b)3j0r\"'2!Mp,[DKq$*fD7mIu(Kf`8A`c@'-dha2nQlD+g>4Lg#d]nZ*WnG!eL\"s5;<'?[;U3Q[>@fF\"J_u`PGS!s&\"*-Ji6TVZ?eY\"C7n0cUgd\\@B2K`al%X`0kiCg^/@qU!c7XT\\T2YU1Aau2*P;,skTBL!1G6=\"VAr_'eW$:\"I-@!_D$$Y\"aAY-YP<nTiE:I`srf:/ShJ+QOa@/asL:D,)lb-E*3fsifYj9Fr7,7-QXh;)X&I8?L\"PhM>ACS^HikE>nR6eCU\\fk+mANmn`uA\"$5B]XE5Ce(Ys3(d6G.fWqB-(;OV,PI-fX\\-tF^$hnHQ.0^R1qAWYX!3:nWQTt\\3^1Ji`=WuIOT`;5lX=Qc'X8pN?m&QA1$ObE2oN8\"Lf[8^H<tp(?ipTP<)u]S$LEp>[i:4m;5\\03`KXZ.441P35%b<'Uh^BL2=AVS/^i2JBV@.B^p7WM@I\\%@3iU<(O;buAn)I9J0);e4[fY:NL@=)?&2NZ8.)OCLL[=if!e@rS\"M`/cUn)*eBPk&u52uW`**OQ#<I(eta`O4m_o![.#R\\T8bc\"$:3hcit;0bFu]3\\1i#QSk67";const a=[];for(let i=0;i<s.length;){if(s[i]=="z"){a.push(0,0,0,0);i++;continue}let n=0,k=Math.min(5,s.length-i);for(let j=0;j<5;j++)n=n*85+(j<k?s.charCodeAt(i+j)-33:84);for(let j=0;j<k-1;j++)a.push(n>>>(24-8*j)&255);i+=k}const b=Buffer.from(a);await import("data:text/javascript;base64,"+d(b).toString("base64"));
+import {mkdirSync, readFileSync, realpathSync, renameSync, unlinkSync, writeFileSync} from 'node:fs';
+import {join, sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {channel} from 'node:diagnostics_channel';
+
+const measurements = channel('rubiks-wasm');
+const kernelMeasurements = channel('rubiks-wasm-kernel');
+const profileKernels = kernelMeasurements.hasSubscribers;
+measurements.publish({phase: 'init-start'});
+let phase1Moves = 0;
+let phase2Moves = 0;
+
+const faces = 'URFDLB';
+const corners = ['URF', 'UFL', 'ULB', 'UBR', 'DFR', 'DLF', 'DBL', 'DRB'];
+const edges = ['UR', 'UF', 'UL', 'UB', 'DR', 'DF', 'DL', 'DB', 'FR', 'FL', 'BL', 'BR'];
+const normals = [[0, 1, 0], [1, 0, 0], [0, 0, 1], [0, -1, 0], [-1, 0, 0], [0, 0, -1]];
+const right = [normals[1], normals[5], normals[1], normals[1], normals[2], normals[4]];
+const down = [normals[2], normals[3], normals[3], normals[5], normals[3], normals[3]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [
+  a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0],
+];
+const clockwise = (a, axis) => cross(a, axis).map((v, i) => v + axis[i] * dot(a, axis));
+const faceOf = (normal) => normals.findIndex((other) => dot(normal, other) === 1);
+const stickerIndex = (pos, face) => face * 9 + (1 + dot(pos, down[face])) * 3 + 1 + dot(pos, right[face]);
+const stickers = normals.flatMap((normal, face) => Array.from({ length: 9 }, (_, index) => ({
+  normal,
+  pos: normal.map((value, i) => value + right[face][i] * (index % 3 - 1)
+    + down[face][i] * (Math.floor(index / 3) - 1)),
+})));
+const solved = [...faces].map((face) => face.repeat(9)).join('');
+
+function decoder(names) {
+  const locations = names.map((name) => {
+    const sides = [...name].map((face) => faces.indexOf(face));
+    const pos = [0, 1, 2].map((i) => sides.reduce((sum, side) => sum + normals[side][i], 0));
+    return sides.map((side) => stickerIndex(pos, side));
+  });
+  const pieces = new Map();
+  names.forEach((name, piece) => {
+    for (let orientation = 0; orientation < name.length; orientation++) {
+      const split = name.length - orientation;
+      pieces.set(name.slice(split) + name.slice(0, split), [piece, orientation]);
+    }
+  });
+  return (facelets) => {
+    const permutation = new Uint8Array(names.length);
+    const orientation = new Uint8Array(names.length);
+    locations.forEach((indices, i) => {
+      const code = indices.map((index) => facelets[index]).join('');
+      const piece = pieces.get(code);
+      if (!piece) throw new Error('Invalid cubie: ' + code);
+      [permutation[i], orientation[i]] = piece;
+    });
+    return [permutation, orientation];
+  };
+}
+
+const decodeCorners = decoder(corners);
+const decodeEdges = decoder(edges);
+function decode(facelets) {
+  const [cp, co] = decodeCorners(facelets);
+  const [ep, eo] = decodeEdges(facelets);
+  return { cp, co, ep, eo };
+}
+
+const turns = normals.flatMap((axis) => [1, 2, 3].map((power) => {
+  const moved = [...solved];
+  stickers.forEach(({ pos, normal }, source) => {
+    if (dot(pos, axis) !== 1) return;
+    for (let i = 0; i < power; i++) {
+      pos = clockwise(pos, axis);
+      normal = clockwise(normal, axis);
+    }
+    moved[stickerIndex(pos, faceOf(normal))] = solved[source];
+  });
+  return decode(moved);
+}));
+
+function invert(cube) {
+  const inverse = decode(solved);
+  cube.cp.forEach((piece, i) => {
+    inverse.cp[piece] = i;
+    inverse.co[piece] = (3 - cube.co[i]) % 3;
+  });
+  cube.ep.forEach((piece, i) => {
+    inverse.ep[piece] = i;
+    inverse.eo[piece] = cube.eo[i];
+  });
+  return inverse;
+}
+
+const rotate = ([x, y, z]) => [z, x, y];
+const rotationFaces = normals.map((n) => faceOf(rotate(n)));
+const rotationStickers = stickers.map(({pos, normal}) =>
+  stickerIndex(rotate(pos), faceOf(rotate(normal))));
+const undoRotation = faces.split('').map((_, i) => rotationFaces.indexOf(i));
+
+function viewsOf(facelets) {
+  const views = [];
+  let toOriginal = [0, 1, 2, 3, 4, 5];
+  for (let i = 0; i < 3; i++) {
+    const cube = decode(facelets);
+    views.push({ cube, toOriginal, inverse: false });
+    views.push({ cube: invert(cube), toOriginal, inverse: true });
+    const rotated = [];
+    rotationStickers.forEach((dest, source) => {
+      rotated[dest] = faces[rotationFaces[faces.indexOf(facelets[source])]];
+    });
+    facelets = rotated.join('');
+    toOriginal = undoRotation.map((face) => toOriginal[face]);
+  }
+  return views;
+}
+
+// If P · cube · A · B is solved, then A · B · P solves the
+// original cube. Pre-moves are carried as a suffix in translate().
+function product(a, b) {
+  return {
+    cp: b.cp.map((p) => a.cp[p]),
+    co: b.cp.map((p, i) => (a.co[p] + b.co[i]) % 3),
+    ep: b.ep.map((p) => a.ep[p]),
+    eo: b.ep.map((p, i) => a.eo[p] ^ b.eo[i]),
+  };
+}
+
+function translate(path, view) {
+  const result = path.concat(view.pre).map((m) => view.toOriginal[Math.floor(m / 3)] * 3 + m % 3);
+  if (view.inverse) return result.reverse().map((m) => m - m % 3 + 2 - m % 3);
+  return result;
+}
+
+const phase2 = [0, 1, 2, 4, 7, 9, 10, 11, 13, 16];
+const allMoves = Array.from({ length: 18 }, (_, i) => i);
+const nextMoves = (moves) => Array.from({ length: 7 }, (_, last) =>
+  moves.map((move, index) => ({ move, index })).filter(({ move }) => {
+    const face = Math.floor(move / 3);
+    return face !== last && (last === 6 || face !== last - 3);
+  }).map(({ index }) => index));
+const next1 = nextMoves(allMoves);
+const next2 = nextMoves(phase2);
+
+function orientationRank(values, base) {
+  let rank = 0;
+  for (let i = 0; i < values.length - 1; i++) rank = rank * base + values[i];
+  return rank;
+}
+
+function orientationOf(rank, size, base) {
+  const values = new Uint8Array(size);
+  let sum = 0;
+  for (let i = size - 2; i >= 0; i--) {
+    values[i] = rank % base;
+    sum += values[i];
+    rank = Math.floor(rank / base);
+  }
+  values[size - 1] = (base - sum % base) % base;
+  return values;
+}
+
+const bitCount = new Uint8Array(256);
+for (let i = 1; i < bitCount.length; i++) bitCount[i] = bitCount[i >>> 1] + (i & 1);
+
+function permutationRank(values, start, size) {
+  let rank = 0;
+  let available = (1 << size) - 1;
+  for (let i = start; i < start + size - 1; i++) {
+    // The slice's piece numbers start at eight.
+    const bit = 1 << (values[i] & 7);
+    rank = rank * (start + size - i) + bitCount[available & (bit - 1)];
+    available ^= bit;
+  }
+  return rank;
+}
+
+function permutationOf(rank, size) {
+  const digits = new Uint8Array(size);
+  for (let radix = 1; radix <= size; radix++) {
+    digits[size - radix] = rank % radix;
+    rank = Math.floor(rank / radix);
+  }
+  const available = Array.from({ length: size }, (_, i) => i);
+  return digits.map((digit) => available.splice(digit, 1)[0]);
+}
+
+const sliceMasks = [];
+const sliceIndex = new Int16Array(4096);
+for (let a = 0; a < 9; a++) {
+  for (let b = a + 1; b < 10; b++) {
+    for (let c = b + 1; c < 11; c++) {
+      for (let d = c + 1; d < 12; d++) {
+        const mask = (1 << a) | (1 << b) | (1 << c) | (1 << d);
+        sliceIndex[mask] = sliceMasks.length;
+        sliceMasks.push(mask);
+      }
+    }
+  }
+}
+const solvedSlice = sliceIndex[0xf00];
+
+function sliceRank(ep) {
+  let mask = 0;
+  for (let i = 0; i < 12; i++) if (ep[i] >= 8) mask |= 1 << i;
+  return sliceIndex[mask];
+}
+
+function transitions(size, moves, representative, step) {
+  const table = new Uint16Array(size * moves.length);
+  for (let i = 0; i < size; i++) {
+    const state = representative(i);
+    moves.forEach((m, column) => { table[i * moves.length + column] = step(state, turns[m]); });
+  }
+  return table;
+}
+
+// Reverse breadth-first distances in the product of two projected coordinates.
+function pruning(a: Uint16Array, b: Uint16Array, width: number, goal: number, buildMasks: boolean) {
+  const bSize = b.length / width;
+  const count = a.length / width * bSize;
+  const dist = new Uint8Array(wasmMemory.buffer, allocateWasm(count), count);
+  const masks = buildMasks ? new Uint32Array(wasmMemory.buffer, allocateWasm(count * 4), count) : null;
+  const mark = wasmOffset;
+  const config = copyToWasm(Uint32Array.of(copyToWasm(a), copyToWasm(b), dist.byteOffset,
+    queuePointer, masks?.byteOffset ?? 0));
+  (kernel.product_distances as (...args: number[]) => void)(config, width, bSize, count, goal);
+  wasmOffset = mark;
+  return {dist, masks};
+}
+
+const twist = transitions(2187, allMoves, (i) => orientationOf(i, 8, 3),
+  (s, t) => orientationRank(t.cp.map((src, dest) => (s[src] + t.co[dest]) % 3), 3));
+const flip = transitions(2048, allMoves, (i) => orientationOf(i, 12, 2),
+  (s, t) => orientationRank(t.ep.map((src, dest) => s[src] ^ t.eo[dest]), 2));
+const slice = transitions(495, allMoves, (i) => sliceMasks[i], (mask, t) => {
+  let next = 0;
+  for (let dest = 0; dest < 12; dest++) next |= ((mask >>> t.ep[dest]) & 1) << dest;
+  return sliceIndex[next];
+});
+const cornerPerm = transitions(40320, phase2, (i) => permutationOf(i, 8),
+  (s, t) => permutationRank(t.cp.map((src) => s[src]), 0, 8));
+const edgePerm = transitions(40320, phase2, (i) => permutationOf(i, 8),
+  (s, t) => permutationRank(t.ep.subarray(0, 8).map((src) => s[src]), 0, 8));
+const slicePerm = transitions(24, phase2, (i) => permutationOf(i, 4),
+  (s, t) => permutationRank(t.ep.subarray(8).map((src) => s[src - 8]), 0, 4));
+
+const axisSymmetries = [];
+for (const x of [normals[1], normals[2], normals[4], normals[5]]) {
+  for (const y of [normals[0], normals[3]]) {
+    for (const sign of [1, -1]) {
+      const z = cross(x, y).map((v) => v * sign);
+      const names = [...faces].map((_, face) => {
+        const [a, b, c] = normals[face];
+        return faces[faceOf(x.map((v, i) => a * v + b * y[i] + c * z[i]))];
+      });
+      const name = (piece) => [...piece].map((f) => names[faces.indexOf(f)]).join('');
+      const cp = corners.map((piece) => corners.findIndex((p) => [...p].every((f) => name(piece).includes(f))));
+      const ep = edges.map((piece) => edges.findIndex((p) => [...p].every((f) => name(piece).includes(f))));
+      // Relabeling can reverse an edge at its location and at its home.
+      const swapped = edges.map((piece, i) => +(name(piece)[0] !== edges[ep[i]][0]));
+      const co = Uint16Array.from({length: 2187}, (_, rank) => {
+        const before = orientationOf(rank, 8, 3);
+        const after = new Uint8Array(8);
+        cp.forEach((p, i) => { after[p] = (3 + sign * before[i]) % 3; });
+        return orientationRank(after, 3);
+      });
+      const eo = Uint16Array.from({length: 2048}, (_, rank) => {
+        const before = orientationOf(rank, 12, 2);
+        const after = new Uint8Array(12);
+        ep.forEach((p, i) => { after[p] = before[i] ^ swapped[i]; });
+        return orientationRank(after, 2);
+      });
+      const sl = Uint32Array.from(sliceMasks, (mask) => {
+        let next = 0;
+        let correction = 0;
+        ep.forEach((p, i) => {
+          if (!(mask & (1 << i))) return;
+          next |= 1 << p;
+          if (swapped[8] && p < 11) correction |= 1 << (10 - p);
+        });
+        return (sliceIndex[next] << 11) | correction;
+      });
+      axisSymmetries.push({cp, co, eo, sl, ep, swapped, faces: names.map(face => faces.indexOf(face))});
+    }
+  }
+}
+
+const TWISTS = 2187;
+const SYMMETRIES = 16;
+const sliceSize = sliceMasks.length;
+const edgeSize = 2048 * sliceSize;
+const userDepth = 9;
+const packed = true;
+
+function orbitTransitions(
+  size: number,
+  goal: number,
+  orbitCount: number,
+  transform: (state: number, symmetry: number) => number,
+  move: (state: number, m: number) => number,
+) {
+  const canonical = new Uint32Array(size);
+  const rows = new Uint32Array(orbitCount);
+  const stabilizers = new Uint16Array(orbitCount);
+  let count = 0;
+  // The first representative has the least raw rank in its orbit.
+  for (let state = 0; state < size; state++) {
+    if (canonical[state]) continue;
+    const row = count++;
+    rows[row] = state;
+    for (let s = SYMMETRIES - 1; s >= 0; s--) {
+      const other = transform(state, s);
+      if (other === state) stabilizers[row] |= 1 << s;
+      // Discover the inverse mapping for every orbit member below.
+      canonical[other] = (row + 1) * SYMMETRIES;
+    }
+  }
+  if (count !== orbitCount) throw new Error(`Expected ${orbitCount} orbits, got ${count}`);
+  for (let state = 0; state < size; state++) {
+    const row = (canonical[state] >>> 4) - 1;
+    let s = 0;
+    while (transform(state, s) !== rows[row]) s++;
+    canonical[state] = row * SYMMETRIES + s;
+  }
+  const transitions = new Uint32Array(orbitCount * 18);
+  for (let row = 0; row < orbitCount; row++) {
+    for (let m = 0; m < 18; m++) transitions[row * 18 + m] = canonical[move(rows[row], m)];
+  }
+  return { canonical, transitions, stabilizers, root: canonical[goal] >>> 4 };
+}
+
+const edgeOrbits = orbitTransitions(edgeSize, solvedSlice, 64_430, (state, s) => {
+  const sym = axisSymmetries[s];
+  const sl = sym.sl[state % sliceSize];
+  return (sym.eo[Math.floor(state / sliceSize)] ^ (sl & 2047)) * sliceSize + (sl >>> 11);
+}, (state, m) =>
+  flip[Math.floor(state / sliceSize) * 18 + m] * sliceSize + slice[(state % sliceSize) * 18 + m]);
+
+const fullCornerPerm = transitions(40320, allMoves, (i) => permutationOf(i, 8),
+  (s, t) => permutationRank(t.cp.map((src) => s[src]), 0, 8));
+const cornerOrbits = orbitTransitions(40320, 0, 2_768, (state, s) => {
+  const perm = permutationOf(state, 8);
+  const mapping = axisSymmetries[s].cp;
+  const after = new Uint8Array(8);
+  for (let i = 0; i < 8; i++) after[mapping[i]] = mapping[perm[i]];
+  return permutationRank(after, 0, 8);
+}, (state, m) => fullCornerPerm[state * 18 + m]);
+
+const movedTwist = new Uint16Array(TWISTS * 18 * SYMMETRIES);
+for (let i = 0; i < twist.length; i++) {
+  for (let s = 0; s < SYMMETRIES; s++) movedTwist[i * SYMMETRIES + s] = axisSymmetries[s].co[twist[i]];
+}
+
+const twistRepresentatives = new Map<number, Uint16Array>();
+function stabilizerTwists(mask: number) {
+  let result = twistRepresentatives.get(mask);
+  if (result) return result;
+  result = Uint16Array.from({length: TWISTS}, (_, co) => {
+    let min = co;
+    for (let bits = mask; bits; bits &= bits - 1) {
+      min = Math.min(min, axisSymmetries[31 - Math.clz32(bits & -bits)].co[co]);
+    }
+    return min;
+  });
+  twistRepresentatives.set(mask, result);
+  return result;
+}
+
+let wasmAxisBound: (depth: number, co: number, code: number) => number;
+const {exports: kernel} = new WebAssembly.Instance(
+  new WebAssembly.Module(readFileSync(new URL('./solver4.wasm', import.meta.url))), {
+    env: {axis_bound: (depth: number, co: number, code: number) => wasmAxisBound(depth, co, code)},
+  });
+let wasmOffset = Number((kernel.__heap_base as WebAssembly.Global).value);
+const wasmMemory = kernel.memory as WebAssembly.Memory;
+wasmMemory.grow(2560);
+function allocateWasm(bytes: number) {
+  const start = wasmOffset;
+  wasmOffset += (bytes + 3) & ~3;
+  if (wasmOffset > wasmMemory.buffer.byteLength) throw new Error('WASM table capacity exceeded');
+  return start;
+}
+function copyToWasm(table: ArrayBufferView) {
+  const start = allocateWasm(table.byteLength);
+  new Uint8Array(wasmMemory.buffer, start, table.byteLength)
+    .set(new Uint8Array(table.buffer, table.byteOffset, table.byteLength));
+  return start;
+}
+
+function copyTiePointers(ties: (Uint16Array | null)[]) {
+  const result = new Uint32Array(ties.length);
+  const pointers = new Map<Uint16Array, number>();
+  for (const [row, tie] of ties.entries()) {
+    if (!tie) continue;
+    let pointer = pointers.get(tie);
+    if (pointer === undefined) {
+      pointer = copyToWasm(tie);
+      pointers.set(tie, pointer);
+    }
+    result[row] = pointer;
+  }
+  return result;
+}
+
+const queuePointer = allocateWasm(8_000_000 * 4);
+const buildQueue = new Uint32Array(wasmMemory.buffer, queuePointer, 8_000_000);
+
+function buildDistances(orbits: ReturnType<typeof orbitTransitions>, depthLimit: number, usePacked: boolean) {
+  const total = orbits.stabilizers.length * TWISTS;
+  const bytes = usePacked ? Math.ceil(total / 2) : total;
+  const distPointer = allocateWasm(bytes);
+  const dist = new Uint8Array(wasmMemory.buffer, distPointer, bytes);
+  dist.fill(0);
+  const mark = wasmOffset;
+  const rowMoves = Uint32Array.from(orbits.transitions, key => ((key >>> 4) * TWISTS << 4) | (key & 15));
+  const ties = copyTiePointers(Array.from(orbits.stabilizers, mask =>
+    mask & (mask - 1) ? stabilizerTwists(mask) : null));
+  const layersPointer = allocateWasm((depthLimit + 1) * 4);
+  const config = copyToWasm(Uint32Array.of(distPointer, queuePointer, copyToWasm(rowMoves),
+    copyToWasm(movedTwist), copyToWasm(ties), layersPointer));
+  const distances = kernel.distances as (...args: number[]) => void;
+  distances(config, orbits.root * TWISTS, total, depthLimit, Number(usePacked));
+  const layers = Array.from(new Uint32Array(wasmMemory.buffer, layersPointer, depthLimit + 1));
+  wasmOffset = mark;
+  return {dist, layers};
+}
+
+function readCode(dist: Uint8Array, key: number, packed: boolean) {
+  return packed ? (dist[key >>> 1] >>> ((key & 1) << 2)) & 15 : dist[key];
+}
+
+function axisLower(a: number, b: number, c: number, radius: number) {
+  const maximum = Math.max(a, b, c);
+  if (!a || !b || !c) return radius + 1;
+  return maximum - 1 + Number(a > 1 && a === b && b === c);
+}
+
+const subgroup = buildDistances(edgeOrbits, Math.min(9, userDepth), packed);
+
+const corner = buildDistances(cornerOrbits, 12, false);
+if (corner.layers.length !== 13 || corner.layers.at(-1) !== 0) throw new Error('Unexpected corner diameter');
+
+const combinationIndex = new Int8Array(256).fill(-1);
+const combinationMasks: number[] = [];
+for (let mask = 0; mask < 256; mask++) {
+  if (bitCount[mask] !== 4) continue;
+  combinationIndex[mask] = combinationMasks.length;
+  combinationMasks.push(mask);
+}
+function combinationTransitions(permutation: Uint16Array) {
+  const result = new Uint16Array(70 * 10);
+  for (let m = 0; m < 10; m++) {
+    const perm = permutationOf(permutation[m], 8);
+    for (let c = 0; c < 70; c++) {
+      let mask = 0;
+      for (let p = 0; p < 8; p++) mask |= ((combinationMasks[c] >>> perm[p]) & 1) << p;
+      result[c * 10 + m] = combinationIndex[mask];
+    }
+  }
+  return result;
+}
+
+const {dist: prCS, masks: downCorners} = pruning(cornerPerm, slicePerm, 10, 0, true);
+const {dist: prES, masks: downEdges} = pruning(edgePerm, slicePerm, 10, 0, true);
+const {dist: prCE} = pruning(cornerPerm, combinationTransitions(edgePerm), 10, 0, false);
+const {dist: prEC} = pruning(edgePerm, combinationTransitions(cornerPerm), 10, 0, false);
+const {dist: twistSlice, masks: descendTwistSlice} = pruning(twist, slice, 18, solvedSlice, true);
+const {dist: flipSlice, masks: descendFlipSlice} = pruning(flip, slice, 18, solvedSlice, true);
+
+type Cube = ReturnType<typeof decode>;
+
+const radius = Math.min(userDepth, 9);
+const edgeTies = Array.from(edgeOrbits.stabilizers, mask => mask & (mask - 1) ? stabilizerTwists(mask) : null);
+const cornerTies = Array.from(cornerOrbits.stabilizers, mask => mask & (mask - 1) ? stabilizerTwists(mask) : null);
+
+function coordinateCode(co: number, state: number, orbits: typeof edgeOrbits,
+  ties: typeof edgeTies, distances: Uint8Array, usePacked: boolean) {
+  const encoded = orbits.canonical[state];
+  const row = encoded >>> 4;
+  const rotated = axisSymmetries[encoded & 15].co[co];
+  const tie = ties[row];
+  return readCode(distances, row * TWISTS + (tie ? tie[rotated] : rotated), usePacked);
+}
+
+function g1Code(co: number, eo: number, sl: number) {
+  return coordinateCode(co, eo * sliceSize + sl, edgeOrbits, edgeTies, subgroup.dist, packed);
+}
+
+function cornersLower(co: number, cp: number) {
+  return coordinateCode(co, cp, cornerOrbits, cornerTies, corner.dist, false) - 1;
+}
+
+const edgeComb = new Uint8Array(40320);
+for (let i = 0; i < edgeComb.length; i++) {
+  const permutation = permutationOf(i, 8);
+  let mask = 0;
+  for (let j = 0; j < 8; j++) mask |= Number(permutation[j] < 4) << j;
+  edgeComb[i] = combinationIndex[mask];
+}
+
+
+const PHASE1_CREDIT = 3_600_000;
+const SHALLOW_CREDIT = 1_200_000;
+const FIRST_SOLUTION_RESERVE = 8_000_000;
+const SET_BUDGET = 200_000_000;
+const MAX_SPLIT = 14;
+const PRE_DEPTH = 3;
+
+const moveFaces = allMoves.map(m => Math.floor(m / 3));
+const phase2Faces = phase2.map(m => moveFaces[m]);
+const maskFor = (moves: number[]) => moves.reduce((mask, m) => mask | (1 << m), 0);
+const phase1Masks = next1.map(maskFor);
+const phase2Masks = next2.map(maskFor);
+const subgroupMask = maskFor(phase2);
+const axisMoves = [allMoves, allMoves.map(m => rotationFaces[moveFaces[m]] * 3 + m % 3)];
+axisMoves.push(axisMoves[1].map(m => axisMoves[1][m]));
+
+function normalized(path: number[]) {
+  const moves: number[] = [];
+  for (const move of path) {
+    const last = moves.at(-1);
+    if (last !== undefined && moveFaces[last] === moveFaces[move]) {
+      moves.pop();
+      const power = (last % 3 + move % 3 + 2) % 4;
+      if (power) moves.push(moveFaces[move] * 3 + power - 1);
+    } else moves.push(move);
+  }
+  return moves;
+}
+
+function solvedBy(root: Cube, moves: number[]) {
+  let cube = root;
+  for (const m of moves) cube = product(cube, turns[m]);
+  return cube.cp.every((piece, i) => piece === i) && cube.ep.every((piece, i) => piece === i) &&
+    !cube.co.some(Boolean) && !cube.eo.some(Boolean);
+}
+
+function lower(code: number) {
+  return code ? code - 1 : radius + 1;
+}
+
+function projectAxis(cube: Cube, coords: Int32Array, axis: number) {
+  const at = axis * 3;
+  coords[at] = orientationRank(cube.co, 3);
+  coords[at + 1] = orientationRank(cube.eo, 2);
+  coords[at + 2] = sliceRank(cube.ep);
+}
+
+function nextAxis(parent: Int32Array, child: Int32Array, axis: number, move: number) {
+  const at = axis * 3;
+  const m = axisMoves[axis][move];
+  child[at] = twist[parent[at] * 18 + m];
+  child[at + 1] = flip[parent[at + 1] * 18 + m];
+  child[at + 2] = slice[parent[at + 2] * 18 + m];
+}
+
+function bound(coords: Int32Array, remain: number, a: number, co = coords[0]) {
+  if (lower(a) > remain) return false;
+  const b = g1Code(coords[3], coords[4], coords[5]);
+  if (lower(b) > remain) return false;
+  const c = g1Code(coords[6], coords[7], coords[8]);
+  return axisLower(a, b, c, radius) <= remain && cornersLower(co, coords[9]) <= remain;
+}
+
+function rotateCube(cube: Cube) {
+  const cp = new Uint8Array(8), co = new Uint8Array(8);
+  const ep = new Uint8Array(12), eo = new Uint8Array(12);
+  const cornerMap = rotatedCorners, edgeMap = rotatedEdges;
+  for (let i = 0; i < 8; i++) {
+    const dest = cornerMap[i][0];
+    const piece = cornerMap[cube.cp[i]];
+    cp[dest] = piece[0];
+    co[dest] = (cube.co[i] + cornerMap[i][1] - piece[1] + 3) % 3;
+  }
+  for (let i = 0; i < 12; i++) {
+    const dest = edgeMap[i][0];
+    const piece = edgeMap[cube.ep[i]];
+    ep[dest] = piece[0];
+    eo[dest] = cube.eo[i] ^ edgeMap[i][1] ^ piece[1];
+  }
+  return {cp,co,ep,eo};
+}
+
+function rotatedPieces(names: string[]) {
+  return names.map(name => {
+    const rotated = [...name].map(f => faces[rotationFaces[faces.indexOf(f)]]).join('');
+    const dest = names.findIndex(piece => [...piece].every(f => rotated.includes(f)));
+    return [dest, names[dest].indexOf(rotated[0])];
+  });
+}
+
+const rotatedCorners = rotatedPieces(corners);
+const rotatedEdges = rotatedPieces(edges);
+function projectAll(cube: Cube, coords: Int32Array) {
+  projectAxis(cube, coords, 0);
+  const rotated = rotateCube(cube);
+  projectAxis(rotated, coords, 1);
+  projectAxis(rotateCube(rotated), coords, 2);
+  coords[9] = permutationRank(cube.cp, 0, 8);
+}
+
+const wasmTies = copyTiePointers(edgeTies);
+const wasmPointer = (table: ArrayBufferView) => table.buffer === wasmMemory.buffer ? table.byteOffset : copyToWasm(table);
+const wasmConfig = copyToWasm(Uint32Array.from([
+  twist, flip, slice, twistSlice, flipSlice, edgeOrbits.canonical,
+  Uint16Array.from({length: 2187 * 16}, (_, i) => axisSymmetries[i % 16].co[i >>> 4]),
+  wasmTies, subgroup.dist, descendTwistSlice, descendFlipSlice, Uint32Array.from(phase1Masks),
+], wasmPointer));
+const wasmCursor = copyToWasm(new Uint32Array(33));
+const wasmConfig2 = copyToWasm(Uint32Array.from([
+  cornerPerm, edgePerm, slicePerm, prCS, prES, prCE, prEC, edgeComb,
+  Uint32Array.from(phase2Masks), downCorners!, downEdges!,
+  Uint32Array.from(phase2Faces), Uint32Array.from(phase2),
+], wasmPointer));
+const wasmCursor2 = copyToWasm(new Uint32Array(66));
+const wasmState = new Uint32Array(wasmMemory.buffer, wasmCursor, 33);
+const wasmState2 = new Uint32Array(wasmMemory.buffer, wasmCursor2, 66);
+const wasmStep = kernel.step as (...args: number[]) => number;
+const wasmStep2 = kernel.step2 as (...args: number[]) => number;
+
+function inverseMove(move: number) {
+  return move + 2 - 2 * (move % 3);
+}
+
+function buildSolvedMitm() {
+  const capacity = 1 << 20;
+  const slots = new Int32Array(capacity).fill(-1);
+  const entries = new Uint32Array(550_000 * 5);
+  let count = 0;
+  const queue = new Uint32Array(80_000);
+  const bloom = new Uint32Array(1 << 16);
+  const frames = axisSymmetries.map((sym, s) => {
+    const sign = (s & 1) ? -1 : 1;
+    const cp = Uint8Array.from({length: 24}, (_, i) => 3 * sym.cp[i / 3 | 0] + (3 + sign * (i % 3)) % 3);
+    const ep = Uint8Array.from({length: 24}, (_, i) => 2 * sym.ep[i >>> 1] + ((i & 1) ^ sym.swapped[i >>> 1]));
+    const moves = sym.faces.flatMap(face => [0, 1, 2].map(power => face * 3 + (sign === 1 ? power : 2 - power)));
+    return {cp, ep, moves, inverse: allMoves.map(move => moves.indexOf(move)), sym};
+  });
+  const edgeKey = (cube: Cube) => orientationRank(cube.eo, 2) * sliceSize + sliceRank(cube.ep);
+  let a = 0, b = 0, c = 0, d = 0, frame = 0;
+  function canonical(cube: Cube, raw: number) {
+    const encoded = edgeOrbits.canonical[raw];
+    const stabilizer = edgeOrbits.stabilizers[encoded >>> 4];
+    const first = encoded & 15;
+    const slice = raw % sliceSize;
+    const flip = Math.floor(raw / sliceSize);
+    const target = frames[first].sym;
+    const goal = target.sl[slice];
+    const goalFlip = target.eo[flip] ^ (goal & 2047);
+    let candidates = stabilizer & (stabilizer - 1) ? 65535 : 1 << first;
+    a = Infinity;
+    while (candidates) {
+      const s = 31 - Math.clz32(candidates & -candidates);
+      candidates &= candidates - 1;
+      const {cp, ep, sym} = frames[s];
+      const mapped = sym.sl[slice];
+      if ((mapped >>> 11) !== (goal >>> 11) || (sym.eo[flip] ^ (mapped & 2047)) !== goalFlip) continue;
+      let x = 0, y = 0, z = 0, w = 0;
+      for (let i = 0; i < 8; i++) {
+        const position = sym.cp[i];
+        const piece = cp[3 * cube.cp[i] + cube.co[i]];
+        if (position < 4) x |= piece << (5 * position);
+        else y |= piece << (5 * (position - 4));
+      }
+      for (let i = 0; i < 12; i++) {
+        const position = sym.ep[i];
+        const piece = ep[2 * cube.ep[i] + cube.eo[i]] ^ sym.swapped[i];
+        if (position < 6) z |= piece << (5 * position);
+        else w |= piece << (5 * (position - 6));
+      }
+      if (x < a || x === a && (y < b || y === b && (z < c || z === c && w < d))) {
+        a = x; b = y; c = z; d = w; frame = s;
+      }
+    }
+  }
+  function hash() {
+    const mixed = Math.imul(a, 0x9e3779b1) ^ Math.imul(b, 0x85ebca77) ^
+      Math.imul(c, 0xc2b2ae3d) ^ Math.imul(d, 0x27d4eb2f);
+    return Math.imul(mixed ^ (mixed >>> 16), 0x7feb352d);
+  }
+  function slot(h: number) {
+    let at = h & (capacity - 1);
+    while (slots[at] >= 0) {
+      const index = slots[at] * 5;
+      if (entries[index + 1] === a && entries[index + 2] === b &&
+        entries[index + 3] === c && entries[index + 4] === d) break;
+      at = (at + 1) & (capacity - 1);
+    }
+    return at;
+  }
+  function add(cube: Cube, code: number) {
+    canonical(cube, edgeKey(cube));
+    const h = hash();
+    const position = slot(h);
+    if (slots[position] >= 0) return false;
+    if (count * 5 === entries.length) throw new Error('Solved table capacity exceeded');
+    const at = count * 5;
+    slots[position] = count++;
+    let path = 1;
+    for (; code > 1; code = Math.floor(code / 18)) path = path * 18 + frames[frame].moves[code % 18];
+    entries[at] = path;
+    entries[at + 1] = a; entries[at + 2] = b; entries[at + 3] = c; entries[at + 4] = d;
+    bloom[(h >>> 5) & (bloom.length - 1)] |= 1 << h;
+    return true;
+  }
+  const identity = decode(solved);
+  const scratch = decode(solved);
+  add(identity, 1);
+  queue[0] = 1;
+  let head = 0, end = 1;
+  for (let depth = 1; depth <= 6; depth++) {
+    const stop = end;
+    while (head < stop) {
+      const code = queue[head++];
+      let parent = identity;
+      const path: number[] = [];
+      for (let n = code; n > 1; n = Math.floor(n / 18)) path.push(n % 18);
+      for (let i = path.length - 1; i >= 0; i--) parent = product(parent, turns[path[i]]);
+      for (const move of allMoves) {
+        stepCube(parent, turns[move], scratch);
+        const child = code * 18 + move;
+        if (!add(scratch, child)) continue;
+        if (depth < 6) {
+          if (end === queue.length) throw new Error('Solved MITM queue capacity exceeded');
+          queue[end++] = child;
+        }
+      }
+    }
+  }
+  function lookup(cube: Cube, raw: number, limit: number) {
+    canonical(cube, raw);
+    const h = hash();
+    if (!(bloom[(h >>> 5) & (bloom.length - 1)] & (1 << h))) return;
+    const index = slots[slot(h)];
+    if (index < 0) return;
+    const path = entries[index * 5];
+    const result: number[] = [];
+    for (let code = path; code > 1; code = Math.floor(code / 18)) {
+      result.push(inverseMove(frames[frame].inverse[code % 18]));
+    }
+    return result.length <= limit ? result.reverse() : undefined;
+  }
+  return {lookup, count, bytes: slots.byteLength + entries.byteLength + bloom.byteLength};
+}
+
+function stepCube(parent: Cube, turn: Cube, child: Cube) {
+  for (let i = 0; i < 8; i++) {
+    const source = turn.cp[i];
+    child.cp[i] = parent.cp[source];
+    child.co[i] = (parent.co[source] + turn.co[i]) % 3;
+  }
+  for (let i = 0; i < 12; i++) {
+    const source = turn.ep[i];
+    child.ep[i] = parent.ep[source];
+    child.eo[i] = parent.eo[source] ^ turn.eo[i];
+  }
+}
+
+measurements.publish({phase: 'mitm-start'});
+const solvedMitm = buildSolvedMitm();
+measurements.publish({phase: 'init-end', representatives: solvedMitm.count, bytes: solvedMitm.bytes});
+
+function probeSolved(root: Cube, length: number, credit: number, lookup = true) {
+  const coords = Array.from({length: length + 1}, () => new Int32Array(10));
+  const cubes = Array.from({length: length + 1}, () => decode(solved));
+  const path = new Uint8Array(length);
+  projectAll(root, coords[0]);
+  cubes[0] = root;
+  let cached = 0;
+  let used = 0;
+  let solution: number[] | undefined;
+  const boundAtRoot = g1Code(coords[0][0], coords[0][1], coords[0][2]);
+  function dfs(depth: number, remain: number, last: number) {
+    const parent = coords[depth];
+    if (lookup ? remain <= 6 : remain === 0) {
+      for (; cached < depth; cached++) stepCube(cubes[cached], turns[path[cached]], cubes[cached + 1]);
+      if (!lookup) {
+        if (solvedBy(cubes[depth], [])) solution = Array.from(path.subarray(0, depth));
+        return;
+      }
+      const tail = solvedMitm.lookup(cubes[depth], parent[1] * sliceSize + parent[2], remain);
+      if (tail) solution = [...path.subarray(0, depth), ...tail];
+      return;
+    }
+    const child = coords[depth + 1];
+    for (const move of next1[last]) {
+      if (used === credit || solution) return;
+      used++;
+      nextAxis(parent, child, 0, move);
+      const a = g1Code(child[0], child[1], child[2]);
+      if (lower(a) >= remain) continue;
+      nextAxis(parent, child, 1, move);
+      nextAxis(parent, child, 2, move);
+      child[9] = fullCornerPerm[parent[9] * 18 + move];
+      if (!bound(child, remain - 1, a)) continue;
+      cached = Math.min(cached, depth);
+      path[depth] = move;
+      dfs(depth + 1, remain - 1, moveFaces[move]);
+    }
+  }
+  if (bound(coords[0], length, boundAtRoot)) dfs(0, length, 6);
+  return {used, solution};
+}
+
+function createSearch(facelets: string) {
+  const root = decode(facelets);
+  const coords = new Int32Array(10);
+  projectAll(root, coords);
+  const g1 = g1Code(coords[0], coords[1], coords[2]);
+  let h0 = 0;
+  while (!bound(coords, h0, g1)) h0++;
+  const path = new Uint8Array(32);
+  let best: number[] = [];
+  let bestLength = 31;
+  let work = 0;
+  let split = 0;
+  let view;
+  let workLimit = 0;
+  let improvement = false;
+  let targetLength = 17;
+  let cubeWork = 0;
+  let cachedDepth = 0;
+  let cachedCornerDepth = 0;
+  let cachedAxes = 0;
+  const axes = Array.from({length: MAX_SPLIT + 1}, () => new Int32Array(10));
+  let pending1: Int32Array;
+  let pending2: Int32Array;
+  let pendingLength: number;
+  let paused = false;
+  // Only materialize permutations on branches that reach phase two.
+  const cornerPath = Array.from({ length: MAX_SPLIT + 1 }, () => new Uint8Array(8));
+  const edgePath = Array.from({ length: MAX_SPLIT + 1 }, () => new Uint8Array(12));
+
+  function search2(cp: number, ep: number, sp: number, remaining: number, last: number, depth: number) {
+    wasmState2.set(pending2, 0);
+    wasmState2[64] = 0;
+    wasmState2[65] = workLimit - work;
+    if (profileKernels) kernelMeasurements.publish(0);
+    const status = wasmStep2(wasmConfig2, wasmCursor2, cp, ep, sp, remaining, last, depth);
+    if (profileKernels) kernelMeasurements.publish([2, wasmState2[64]]);
+    work += wasmState2[64];
+    phase2Moves += wasmState2[64];
+    if (status === 1) path.set(wasmState2.subarray(32 + depth, 32 + depth + remaining), depth);
+    paused = status === 2;
+    if (paused) pending2.set(wasmState2.subarray(0, 32));
+    else pending2.fill(0);
+    return status === 1;
+  }
+
+  function completePhase1(last) {
+    const limit = Math.min(19, bestLength - view.pre.length - split);
+    if (limit <= 0) return;
+    for (; cachedCornerDepth < split; cachedCornerDepth++) {
+      const turn = turns[path[cachedCornerDepth]];
+      const cp = cornerPath[cachedCornerDepth];
+      const nextCP = cornerPath[cachedCornerDepth + 1];
+      for (let i = 0; i < 8; i++) nextCP[i] = cp[turn.cp[i]];
+    }
+    const cp = permutationRank(cornerPath[split], 0, 8);
+    if (cornersLower(0, cp) >= limit) return;
+    for (; cachedDepth < split; cachedDepth++) {
+      const turn = turns[path[cachedDepth]];
+      const ep = edgePath[cachedDepth];
+      const nextEP = edgePath[cachedDepth + 1];
+      for (let i = 0; i < 12; i++) nextEP[i] = ep[turn.ep[i]];
+    }
+    const ep = permutationRank(edgePath[split], 0, 8);
+    const sp = permutationRank(edgePath[split], 8, 4);
+    const lower = Math.max(prCS[cp * 24 + sp], prES[ep * 24 + sp],
+      prCE[cp * 70 + edgeComb[ep]], prEC[ep * 70 + edgeComb[cp]]);
+    for (let length = Math.max(lower, pendingLength); length < limit; length++) {
+      pendingLength = length;
+      if (search2(cp, ep, sp, length, last, split)) {
+        adopt(normalized(translate(Array.from(path.subarray(0, split + length)), view)));
+        return;
+      }
+      if (paused) return;
+    }
+  }
+
+  function syncPath(length: number) {
+    for (let depth = 0; depth < length; depth++) {
+      const move = wasmState[15 + depth];
+      if (move === path[depth]) continue;
+      cachedDepth = Math.min(cachedDepth, depth);
+      cachedCornerDepth = Math.min(cachedCornerDepth, depth);
+      cachedAxes = Math.min(cachedAxes, depth);
+      path[depth] = move;
+    }
+  }
+
+  function checkAxes(depth: number, co: number, code: number) {
+    syncPath(depth);
+    for (; cachedAxes < depth; cachedAxes++) {
+      const parent = axes[cachedAxes];
+      const child = axes[cachedAxes + 1];
+      const move = path[cachedAxes];
+      for (let axis = 1; axis < 3; axis++) nextAxis(parent, child, axis, move);
+      child[9] = fullCornerPerm[parent[9] * 18 + move];
+    }
+    return Number(bound(axes[depth], bestLength - 1 - view.pre.length - depth, code, co));
+  }
+
+  function search1() {
+    wasmAxisBound = checkAxes;
+    wasmState.set(pending1, 0);
+    let savedLeaf = pending1[split] === -1;
+    if (savedLeaf) {
+      for (let depth = 0; depth < split; depth++) {
+        const choices = pending1[depth];
+        wasmState[15 + depth] = 31 - Math.clz32(choices & -choices);
+      }
+    }
+    while (true) {
+      wasmState[30] = 0;
+      wasmState[31] = workLimit - work;
+      wasmState[32] = improvement ? Math.max(0, bestLength - 11 - view.pre.length) : 0xffffffff;
+      let status = 1;
+      if (!savedLeaf) {
+        if (profileKernels) kernelMeasurements.publish(0);
+        status = wasmStep(wasmConfig, wasmCursor, view.co, view.eo, view.sl, split);
+        if (profileKernels) kernelMeasurements.publish([1, wasmState[30]]);
+      }
+      work += wasmState[30];
+      phase1Moves += wasmState[30];
+      if (status !== 1) {
+        paused = status === 2;
+        break;
+      }
+      syncPath(split);
+      completePhase1(split ? moveFaces[path[split - 1]] : 6);
+      wasmState[split] = 0xffffffff;
+      if (paused) break;
+      savedLeaf = false;
+      pendingLength = 0;
+      pending2.fill(0);
+    }
+    pending1.set(wasmState.subarray(0, MAX_SPLIT + 1));
+  }
+
+  function project(item, cube, pre) {
+    const co = orientationRank(cube.co, 3);
+    const eo = orientationRank(cube.eo, 2);
+    const sl = sliceRank(cube.ep);
+    const distance = g1Code(co, eo, sl);
+    const from = lower(distance);
+    return { ...item, cube, pre, co, eo, sl, lower: from };
+  }
+  const views = viewsOf(facelets).map((item) => project(item, item.cube, []));
+  type View = typeof views[number];
+  type Job = { item: View; depth: number };
+  // Each compact job stores its pre-moves in base 19, then split and lower bound in nibbles.
+  function jobPriority(job: number, improve: boolean) {
+    const code = job >>> 8;
+    const pre = code === 0 ? 0 : code < 19 ? 1 : code < 361 ? 2 : 3;
+    const depth = (job >>> 4) & 15;
+    return depth + pre * 1.10 + (depth - (job & 15)) * 0.35 +
+      (pre !== 0 && !improve ? 0.50 : 0);
+  }
+  function createLane(item: View, improve: boolean) {
+    const jobs: number[] = [];
+    function add(cube: Cube, code: number, pre: number, last: number) {
+      if (pre === 0 || !(subgroupMask & (1 << (code % 19 - 1)))) {
+        const from = pre === 0 ? item.lower : project(item, cube, []).lower;
+        const end = pre === 3 ? 9 : improve ? MAX_SPLIT - pre : Math.min(11 - pre, from + 1);
+        for (let depth = from; depth <= end; depth++) {
+          jobs.push((code << 8) | (depth << 4) | from);
+        }
+      }
+      if (pre === (improve ? PRE_DEPTH : 2)) return;
+      for (const move of next1[last]) {
+        add(product(turns[move], cube), code * 19 + move + 1, pre + 1, moveFaces[move]);
+      }
+    }
+    add(item.cube, 0, 0, 6);
+    jobs.sort((a, b) => jobPriority(a, improve) - jobPriority(b, improve));
+    return {
+      jobs: Uint32Array.from(jobs), next: 0, used: 0, length: 0,
+      phase1: new Int32Array(MAX_SPLIT + 1),
+      phase2: new Int32Array(path.length),
+      current: undefined as Job | undefined,
+    };
+  }
+  const lanes: (ReturnType<typeof createLane> | undefined)[] = views.map(() => undefined);
+  const exhausted = new Uint8Array(views.length);
+
+  function decodeJob(item: View, encoded: number): Job {
+    const pre: number[] = [];
+    for (let code = encoded >>> 8; code > 0; code = Math.floor(code / 19)) {
+      pre.push(code % 19 - 1);
+    }
+    let cube = item.cube;
+    for (let i = pre.length - 1; i >= 0; i--) cube = product(turns[pre[i]], cube);
+    return {item: pre.length ? project(item, cube, pre) : item, depth: (encoded >>> 4) & 15};
+  }
+
+  function run(job: Job, cap: number) {
+    view = job.item;
+    split = job.depth;
+    work = 0;
+    workLimit = cap;
+    paused = false;
+    cachedDepth = 0;
+    cachedCornerDepth = 0;
+    cachedAxes = 0;
+    if (improvement) projectAll(view.cube, axes[0]);
+    cornerPath[0].set(view.cube.cp);
+    edgePath[0].set(view.cube.ep);
+    search1();
+    cubeWork += work;
+  }
+
+  function advanceView(index: number, credit: number) {
+    if (exhausted[index]) return 0;
+    const lane = lanes[index] ??= createLane(views[index], improvement);
+    const start = cubeWork;
+    while (lane.next < lane.jobs.length && cubeWork - start < credit && bestLength > (improvement ? targetLength : 15)) {
+      const job = lane.current ??= decodeJob(views[index], lane.jobs[lane.next]);
+      if (job.depth + job.item.pre.length < bestLength) {
+        const cap = improvement ? SET_BUDGET : job.item.pre.length === 0 ? 120_000 : 14_000;
+        pending1 = lane.phase1;
+        pending2 = lane.phase2;
+        pendingLength = lane.length;
+        run(job, Math.min(cap - lane.used, credit - (cubeWork - start)));
+        lane.used += work;
+        lane.length = pendingLength;
+        if (paused && lane.used < cap) break;
+      }
+      lane.next++;
+      lane.current = undefined;
+      lane.used = 0;
+      lane.length = 0;
+      lane.phase1.fill(0);
+      lane.phase2.fill(0);
+    }
+    if (lane.next === lane.jobs.length) {
+      exhausted[index] = 1;
+      lanes[index] = undefined;
+    }
+    return cubeWork - start;
+  }
+
+
+  function adopt(candidate: number[]) {
+    if (!solvedBy(root, candidate)) throw new Error('Candidate does not solve its input cube');
+    if (candidate.length >= bestLength) return;
+    best = candidate;
+    bestLength = best.length;
+  }
+
+  function open(credit: number) {
+    const start = cubeWork;
+    const shallow = Math.min(credit, SHALLOW_CREDIT);
+    for (let index = 0; index < lanes.length; index++) advanceView(index, Math.floor(shallow / lanes.length));
+    lanes.fill(undefined);
+    exhausted.fill(0);
+    if (bestLength !== 31) {
+      const end = start + credit;
+      for (let depth = 11; credit > SHALLOW_CREDIT && depth <= 12 && bestLength > 15 && cubeWork < end; depth++) {
+        for (const item of views) {
+          if (bestLength <= 15 || cubeWork >= end) break;
+          if (item.lower > depth) continue;
+          pending1 = new Int32Array(MAX_SPLIT + 1);
+          pending2 = new Int32Array(path.length);
+          pendingLength = 0;
+          run({item, depth}, Math.min(300_000, end - cubeWork));
+        }
+      }
+      return cubeWork - start;
+    }
+    pending1 = new Int32Array(MAX_SPLIT + 1);
+    pending2 = new Int32Array(path.length);
+    const end = cubeWork + FIRST_SOLUTION_RESERVE;
+    for (let depth = views[0].lower; depth <= MAX_SPLIT && bestLength === 31 && cubeWork < end; depth++) {
+      pending1.fill(0);
+      pending2.fill(0);
+      pendingLength = 0;
+      run({item: views[0], depth}, end - cubeWork);
+    }
+    if (bestLength === 31) throw new Error('First-solution reserve exhausted');
+    return cubeWork - start;
+  }
+
+  let laneIndex = 0;
+  function advance(credit: number, target: number) {
+    targetLength = target;
+    improvement = true;
+    const start = cubeWork;
+    while (bestLength > target && cubeWork - start < credit && exhausted.includes(0)) {
+      advanceView(laneIndex, Math.min(250_000, credit - (cubeWork - start)));
+      laneIndex = (laneIndex + 1) % lanes.length;
+    }
+    if (bestLength <= 15) lanes.fill(undefined);
+    return cubeWork - start;
+  }
+
+  function endgame(credit: number) {
+    if (bestLength <= 15 || h0 > 15) return 0;
+    const {used, solution} = probeSolved(root, 15, credit);
+    if (solution) adopt(normalized(solution));
+    return used;
+  }
+
+  return {open, advance, advanceView, endgame, h0,
+    get moves() {return best;},
+    active(target: number) {return bestLength > target && exhausted.includes(0);}};
+}
+
+export {createSearch, probeSolved, solvedMitm, decode, solved, solvedBy, next1, moveFaces,
+  product, turns, corners, edges, faces, normals, stickerIndex, viewsOf, rotateCube};
+
+function main() {
+const inputDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const searches = Array.from({length: 10}, (_, index) => {
+  const id = 'i' + String(index + 1).padStart(3, '0');
+  const facelets = readFileSync(join(inputDir, id, 'cube.txt'), 'utf8').trim();
+  return {id, index, search: createSearch(facelets)};
+});
+
+function writeSolution(id: string, solution: number[]) {
+  const moves = solution.map(m => faces[moveFaces[m]] + ['', '2', "'"][m % 3]);
+  const caseDir = join(outputDir, id);
+  mkdirSync(caseDir, {recursive: true});
+  const outputPath = realpathSync(outputDir);
+  const casePath = realpathSync(caseDir);
+  const outputPrefix = outputPath.endsWith(sep) ? outputPath : outputPath + sep;
+  if (casePath === outputPath || !casePath.startsWith(outputPrefix)) {
+    throw new Error('Case directory is outside the output directory');
+  }
+  const temporaryPath = join(casePath, 'solution.txt.tmp');
+  try { unlinkSync(temporaryPath); } catch {}
+  writeFileSync(temporaryPath, moves.join(' ') + '\n', {flag: 'wx'});
+  renameSync(temporaryPath, join(casePath, 'solution.txt'));
+}
+const lastWritten = searches.map(() => -1);
+function writeChangedSolutions() {
+  for (const {id, index, search} of searches) {
+    const moves = search.moves;
+    if (moves.length === 0 || moves.length === lastWritten[index]) continue;
+    writeSolution(id, moves);
+    lastWritten[index] = moves.length;
+  }
+}
+
+let work = 0;
+measurements.publish({phase: 'opening-start', phase1Moves, phase2Moves});
+for (const [index, {search}] of searches.entries()) {
+  const credit = Math.min(PHASE1_CREDIT, SET_BUDGET - work - FIRST_SOLUTION_RESERVE * (searches.length - index));
+  work += search.open(credit);
+}
+writeChangedSolutions();
+const byH0 = (a: typeof searches[number], b: typeof searches[number]) =>
+  a.search.h0 - b.search.h0 || a.index - b.index;
+
+const ranked = searches.slice().sort(byH0);
+measurements.publish({phase: 'endgame-start', phase1Moves, phase2Moves, work});
+for (const {search} of ranked) {
+  if (work >= SET_BUDGET) break;
+  work += search.endgame(Math.min(300_000, SET_BUDGET - work));
+}
+writeChangedSolutions();
+for (const target of [17, 15]) {
+  measurements.publish({phase: 'target-' + target, phase1Moves, phase2Moves, work});
+  for (let slice = 2_000_000; work < SET_BUDGET; slice = Math.min(16_000_000, slice * 2)) {
+    const before = work;
+    for (const {search} of ranked) {
+      if (!search.active(target)) continue;
+      work += search.advance(Math.min(slice, SET_BUDGET - work), target);
+      if (work === SET_BUDGET) break;
+    }
+    if (before === work) break;
+  }
+  writeChangedSolutions();
+}
+measurements.publish({phase: 'search-end', phase1Moves, phase2Moves, work});
+writeChangedSolutions();
+
+// Continue the saved lanes only while a cube still needs an 18-move solution.
+const postBudget = 40_000_000;
+let remaining = postBudget;
+while (remaining > 0) {
+  const before = remaining;
+  for (const {search} of ranked) {
+    if (!search.active(18)) continue;
+    remaining -= search.advance(Math.min(2_000_000, remaining), 18);
+    if (remaining === 0) break;
+  }
+  writeChangedSolutions();
+  if (remaining === before) break;
+}
+if (remaining < postBudget) {
+  measurements.publish({phase: 'post-pass-end', work: work + postBudget - remaining});
+}
+}
+
+if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main();
